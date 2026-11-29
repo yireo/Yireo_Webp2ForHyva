@@ -3,6 +3,10 @@
     "Yireo_Webp2",
     "yireo/magento2-webp2",
     "Yireo_Webp2GraphQl",
-    "yireo/magento2-webp2-graph-ql"
+    "yireo/magento2-webp2-graph-ql",
+    "Magento_CatalogGraphQl",
+    "magento/module-catalog-graph-ql",
+    "Magento_GraphQl",
+    "magento/module-graph-ql"
   ]
 }
