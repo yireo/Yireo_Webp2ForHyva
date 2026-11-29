@@ -2,6 +2,10 @@
 
 namespace Yireo\Webp2ForHyva\Observer;
 
+use GraphQL\Language\AST\FieldNode;
+use GraphQL\Language\AST\OperationDefinitionNode;
+use GraphQL\Language\AST\SelectionSetNode;
+use GraphQL\Language\Parser;
 use Hyva\GraphqlViewModel\Model\GraphqlQueryEditor;
 use Magento\Framework\DataObject;
 use Magento\Framework\Event\Observer;
@@ -29,8 +33,14 @@ class AddUrlWebpToGraphqlQuery implements ObserverInterface
             return;
         }
 
+        $path = $this->getPath($observer);
+
         try {
-            $updatedQuery = $this->queryEditor->addFieldIn($query, $this->getPath($observer), 'url_webp');
+            if (!$this->hasPath($query, $path)) {
+                return;
+            }
+
+            $updatedQuery = $this->queryEditor->addFieldIn($query, $path, 'url_webp');
         } catch (Throwable) {
             return;
         }
@@ -53,5 +63,40 @@ class AddUrlWebpToGraphqlQuery implements ObserverInterface
         }
 
         return ['products', 'items', 'small_image'];
+    }
+
+    /**
+     * @param string[] $path
+     */
+    private function hasPath(string $query, array $path): bool
+    {
+        $selectionSet = null;
+        foreach (Parser::parse($query)->definitions as $definition) {
+            if ($definition instanceof OperationDefinitionNode) {
+                $selectionSet = $definition->selectionSet;
+                break;
+            }
+        }
+
+        foreach ($path as $fieldName) {
+            $selectionSet = $this->findSelectionSet($selectionSet, $fieldName);
+        }
+
+        return $selectionSet instanceof SelectionSetNode;
+    }
+
+    private function findSelectionSet(?SelectionSetNode $selectionSet, string $fieldName): ?SelectionSetNode
+    {
+        if (!$selectionSet instanceof SelectionSetNode) {
+            return null;
+        }
+
+        foreach ($selectionSet->selections as $selection) {
+            if ($selection instanceof FieldNode && $selection->name->value === $fieldName) {
+                return $selection->selectionSet;
+            }
+        }
+
+        return null;
     }
 }
