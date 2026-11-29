@@ -3,6 +3,8 @@
     <module name="Yireo_Webp2ForHyva">
         <sequence>
             <module name="Hyva_GraphqlViewModel"/>
+            <module name="Magento_CatalogGraphQl"/>
+            <module name="Magento_GraphQl"/>
             <module name="Magento_Store"/>
             <module name="Yireo_Webp2"/>
             <module name="Yireo_Webp2GraphQl"/>

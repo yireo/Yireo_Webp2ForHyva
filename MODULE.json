@@ -3,6 +3,8 @@
     "composer_name": "yireo/magento2-webp2-for-hyva",
     "sequence": [
         "Hyva_GraphqlViewModel",
+        "Magento_CatalogGraphQl",
+        "Magento_GraphQl",
         "Magento_Store",
         "Yireo_Webp2",
         "Yireo_Webp2GraphQl"
