@@ -121,17 +121,17 @@ export async function queryGraphql(page: Page, query: string, variables: Record<
 }
 
 /**
- * GraphQL product queries are answered from the search index, so these queries use any indexed product instead of
- * the product created by the configure endpoint
+ * GraphQL product queries are answered from the search index, which the configure endpoint updates for the product
+ * that it creates
  */
 export const SMALL_IMAGE_QUERY = `{
-    products(filter: {price: {from: "0"}}, pageSize: 5) {
+    products(filter: {sku: {eq: "${PRODUCT_SKU}"}}) {
         items { sku small_image { url url_webp } }
     }
 }`;
 
 export const RELATED_SMALL_IMAGE_QUERY = `{
-    products(filter: {price: {from: "0"}}, pageSize: 5) {
+    products(filter: {sku: {eq: "${PRODUCT_SKU}"}}) {
         items { sku related_products { sku small_image { url url_webp } } }
     }
 }`;
