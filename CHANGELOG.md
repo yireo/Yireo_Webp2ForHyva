@@ -6,6 +6,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.2] - 09 December 2026
+### Fixed
+- `url_webp` is only added when the target path (like `related_products`) exists in the GraphQL query, so the query is no longer extended with fields it did not request
+- Missing dependencies on `webonyx/graphql-php`, Magento_GraphQl and Magento_CatalogGraphQl
+
 ## [1.0.1] - 26 November 2026
 ### Added
 - Support for PHP 8.5
